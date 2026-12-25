@@ -1,0 +1,259 @@
+{
+  "cases": [
+    {
+      "case": "format_required_domain_present",
+      "detail": "sole required field sfDomainID present: format ok",
+      "pass": true
+    },
+    {
+      "case": "format_required_domain_absent_rejected",
+      "detail": "required field absent: template construction rejects, no TER",
+      "pass": true
+    },
+    {
+      "case": "format_no_optional_fields",
+      "detail": "macro lists exactly one field and it is soeREQUIRED",
+      "pass": true
+    },
+    {
+      "case": "gate_permissioneddomains_off_tem_disabled",
+      "detail": "featurePermissionedDomains off -> temDISABLED",
+      "pass": true
+    },
+    {
+      "case": "gate_permissioneddomains_on_passes",
+      "detail": "featurePermissionedDomains on -> gate passes",
+      "pass": true
+    },
+    {
+      "case": "gate_off_precedes_invalid_flag",
+      "detail": "gate off plus invalid flag -> temDISABLED, flag not reached",
+      "pass": true
+    },
+    {
+      "case": "gate_off_precedes_zero_domain",
+      "detail": "gate off plus zero DomainID -> temDISABLED, own preflight not reached",
+      "pass": true
+    },
+    {
+      "case": "flags_zero_pass",
+      "detail": "flags=0 passes mask check",
+      "pass": true
+    },
+    {
+      "case": "flags_fully_canonical_sig_pass",
+      "detail": "tfFullyCanonicalSig alone passes mask check",
+      "pass": true
+    },
+    {
+      "case": "flags_inner_batch_with_batch_feature_pass",
+      "detail": "tfInnerBatchTxn with featureBatch on passes both checks",
+      "pass": true
+    },
+    {
+      "case": "flags_inner_batch_without_batch_feature_invalid",
+      "detail": "tfInnerBatchTxn with featureBatch off -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "flags_low_bit_invalid",
+      "detail": "flags=0x00000001 -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "flags_bit29_invalid",
+      "detail": "flags=0x20000000 (just below universal bits) -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "flags_all_bits_invalid",
+      "detail": "flags=0xFFFFFFFF -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "flags_both_universal_pass",
+      "detail": "both universal bits with featureBatch on pass",
+      "pass": true
+    },
+    {
+      "case": "preflight_zero_domain_tem_malformed",
+      "detail": "DomainID=0 -> temMALFORMED in own preflight",
+      "pass": true
+    },
+    {
+      "case": "preflight_nonzero_domain_success",
+      "detail": "nonzero DomainID passes own preflight",
+      "pass": true
+    },
+    {
+      "case": "preflight_domain_one_success",
+      "detail": "DomainID=1 (smallest nonzero) passes own preflight",
+      "pass": true
+    },
+    {
+      "case": "preflight_domain_max_success",
+      "detail": "DomainID=2^256-1 passes own preflight",
+      "pass": true
+    },
+    {
+      "case": "preflight_ignores_existence",
+      "detail": "nonzero nonexistent DomainID passes preflight; preclaim gives tecNO_ENTRY",
+      "pass": true
+    },
+    {
+      "case": "preflight_ignores_owner",
+      "detail": "non-owner submitter passes preflight; owner is a preclaim matter",
+      "pass": true
+    },
+    {
+      "case": "flag_invalid_precedes_zero_domain",
+      "detail": "invalid flag plus zero DomainID -> temINVALID_FLAG, own preflight not reached",
+      "pass": true
+    },
+    {
+      "case": "generic_preclaim_failure_precedes_own",
+      "detail": "generic check failure returned before own preclaim runs",
+      "pass": true
+    },
+    {
+      "case": "generic_preclaim_pass_reaches_own",
+      "detail": "generic checks pass, own preclaim decides",
+      "pass": true
+    },
+    {
+      "case": "preclaim_not_found_tec_no_entry",
+      "detail": "domain entry absent -> tecNO_ENTRY",
+      "pass": true
+    },
+    {
+      "case": "preclaim_not_found_precedes_owner_check",
+      "detail": "absent entry wins over any owner comparison",
+      "pass": true
+    },
+    {
+      "case": "preclaim_owner_mismatch_no_permission",
+      "detail": "sfOwner != sfAccount -> tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "case": "preclaim_owner_match_success",
+      "detail": "existing entry and owner match -> tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "preclaim_ignores_credentials_and_other_fields",
+      "detail": "accepted credentials, sequence and previous-transaction fields are never read by preclaim",
+      "pass": true
+    },
+    {
+      "case": "apply_dir_remove_false_tef_bad_ledger",
+      "detail": "dirRemove false -> tefBAD_LEDGER",
+      "pass": true
+    },
+    {
+      "case": "apply_dir_remove_false_no_decrement_no_erase",
+      "detail": "dirRemove false: no owner-count change, no erase",
+      "pass": true
+    },
+    {
+      "case": "apply_success_tes",
+      "detail": "all apply steps pass -> tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "apply_success_effect_order",
+      "detail": "effects in order: dirRemove, owner count -1, erase",
+      "pass": true
+    },
+    {
+      "case": "apply_owner_count_one_to_zero",
+      "detail": "owner count 1 -> 0 on success",
+      "pass": true
+    },
+    {
+      "case": "apply_owner_count_five_to_four",
+      "detail": "owner count 5 -> 4 on success (decrement is exactly 1)",
+      "pass": true
+    },
+    {
+      "case": "apply_owner_count_two_to_one",
+      "detail": "owner count 2 -> 1 on success",
+      "pass": true
+    },
+    {
+      "case": "apply_dir_remove_keep_root_true",
+      "detail": "dirRemove called with keepRoot=true on the owner directory",
+      "pass": true
+    },
+    {
+      "case": "apply_missing_domain_no_null_guard",
+      "detail": "peeked domain dereferenced for sfOwnerNode with no null check; preclaim is the only existence gate",
+      "pass": true
+    },
+    {
+      "case": "apply_missing_owner_assert_no_ter",
+      "detail": "owner entry missing after dirRemove: assert path, no TER, erase not reached",
+      "pass": true
+    },
+    {
+      "case": "apply_zero_owner_count_assert_no_ter",
+      "detail": "owner count 0 after dirRemove: assert path, no TER",
+      "pass": true
+    },
+    {
+      "case": "flow_zero_domain_no_effects",
+      "detail": "temMALFORMED propagates, preclaim and doApply never run",
+      "pass": true
+    },
+    {
+      "case": "flow_gate_off_no_effects",
+      "detail": "temDISABLED propagates with no effects",
+      "pass": true
+    },
+    {
+      "case": "flow_invalid_flag_no_effects",
+      "detail": "temINVALID_FLAG propagates with no effects",
+      "pass": true
+    },
+    {
+      "case": "flow_preclaim_not_found_no_effects",
+      "detail": "tecNO_ENTRY propagates, doApply never runs",
+      "pass": true
+    },
+    {
+      "case": "flow_preclaim_no_permission_no_effects",
+      "detail": "tecNO_PERMISSION propagates, doApply never runs",
+      "pass": true
+    },
+    {
+      "case": "flow_success_full",
+      "detail": "gate, flags, preflight, preclaim and apply all pass",
+      "pass": true
+    },
+    {
+      "case": "never_creates_domain_or_credentials",
+      "detail": "success effects contain no creation of any entry",
+      "pass": true
+    },
+    {
+      "case": "never_modifies_credentials_or_owner_field",
+      "detail": "success effects touch no credential or owner field; exactly three effects",
+      "pass": true
+    },
+    {
+      "case": "never_transfers_or_pays",
+      "detail": "success effects contain no transfer or payment",
+      "pass": true
+    },
+    {
+      "case": "second_delete_after_success_no_entry",
+      "detail": "after a successful erase the entry is absent, so a repeat delete reaches preclaim not-found",
+      "pass": true
+    }
+  ],
+  "digest": "397a437e2aad90d44d611a04f45e38b061bc18886041a8658186e4e8f7e1a99e",
+  "overall_pass": true,
+  "passed": 50,
+  "pin": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "total": 50
+}
