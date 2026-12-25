@@ -1,0 +1,13 @@
+$ git clone <pack36> /tmp/pack36-clean-clone
+$ cd /tmp/pack36-clean-clone && git rev-parse HEAD
+f0920cb7c3dcb6bd997fea112487677cf658c563
+$ python3 evidence/2026-12-26-permissioneddomaindelete/harness/model.py > /tmp/pack36-clone-harness.json 2> /tmp/pack36-clone-harness.log
+exit:0
+synthetic model only: postfiatd was not executed
+HARNESS PASS: 50/50 cases passed
+digest: 397a437e2aad90d44d611a04f45e38b061bc18886041a8658186e4e8f7e1a99e
+$ cmp /tmp/pack36-clone-harness.json evidence/2026-12-26-permissioneddomaindelete/logs/harness.json && echo JSON_BYTE_IDENTICAL
+JSON_BYTE_IDENTICAL
+$ cmp /tmp/pack36-clone-harness.log evidence/2026-12-26-permissioneddomaindelete/logs/harness.log && echo LOG_BYTE_IDENTICAL
+LOG_BYTE_IDENTICAL
+CLEAN CLONE PASS
